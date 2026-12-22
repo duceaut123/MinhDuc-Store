@@ -1,0 +1,59 @@
+.cc-panel {
+  text-align: center;
+}
+
+.cc-user-line {
+  font-size: 0.95rem;
+}
+
+.cc-clock {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 10px 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.cc-status {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.cc-status.working {
+  color: var(--success);
+}
+
+.cc-action-btn {
+  padding: 12px 28px;
+  font-size: 0.98rem;
+}
+
+.cc-table-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cc-badge-done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cc-badge-working {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.cc-money {
+  color: var(--danger);
+  font-weight: 700;
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MinhDuc Mobile— Điện thoại chính hãng giá tốt</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/store.css" />
+  </head>
+  <body>
+    <div class="announce-bar">
+      ⚡ <b>SIÊU SALE CUỐI NĂM:</b> Nhập mã
+      <span class="announce-code">SALE10</span> giảm ngay 10% • Miễn phí giao
+      hàng đơn từ 5 triệu • Thu cũ đổi mới trợ giá 3 triệu!
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="trang-chu.html" class="brand-logo">
+          <span class="brand-icon">📱</span>
+          <span>TechPhone<b>Store</b></span>
+        </a>
+
+        <form class="search-box" onsubmit="timKiemHeader(event)">
+          <input
+            type="text"
+            id="oTimKiem"
+            placeholder="Bạn cần tìm iPhone, Samsung, Xiaomi...?"
+            oninput="capNhatTimKiem(this.value)"
+          />
+          <button type="submit" aria-label="Tìm kiếm">🔍</button>
+        </form>
+
+        <nav class="header-actions">
+          <a
+            href="dashboard.html"
+            id="nutDashboardHeader"
+            class="btn btn-outline btn-sm hidden"
+            style="text-decoration: none"
+          >
+            📊 Dashboard
+          </a>
+          <button
+            type="button"
+            id="nutQuanLyHeader"
+            class="btn btn-amber btn-sm hidden"
+            onclick="chuyenManHinh('quan-tri')"
+          >
+            ⚙ Quản lý
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            onclick="moDonCuaToi()"
+          >
+            📋 Đơn của tôi
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            onclick="moGioHang()"
+          >
+            🛒 Giỏ (<span id="soLuongGio">0</span>)
+          </button>
+          <div id="khuVucTaiKhoan" class="header-auth"></div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container store-main">
+      <!-- HERO BANNER + 2 BANNER PHỤ -->
+      <section class="hero-grid">
+        <div
+          class="hero-slider"
+          id="heroSlider"
+          onmouseenter="tamDungSlider()"
+          onmouseleave="batLaiSlider()"
+        >
+          <div id="heroSlidesWrap"></div>
+          <button
+            type="button"
+            class="slider-arrow left"
+            aria-label="Slide trước"
+            onclick="chuyenSlide(-1)"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            class="slider-arrow right"
+            aria-label="Slide sau"
+            onclick="chuyenSlide(1)"
+          >
+            ›
+          </button>
+          <div class="slider-dots" id="heroDots"></div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="side-banner rose" onclick="locTheoHang('Apple', true)">
+            <div class="side-banner-copy">
+              <span class="side-tag">🔥 DEAL ĐỘC QUYỀN</span>
+              <h3>iPhone Chính Hãng VN/A</h3>
+              <p>Giảm sốc đến 4.000.000đ • Tặng ốp MagSafe</p>
+              <span class="side-cta">Xem ngay →</span>
+            </div>
+            <div class="side-art" id="artBannerApple"></div>
+          </div>
+
+          <div
+            class="side-banner emerald"
+            onclick="locTheoHang('Samsung', true)"
+          >
+            <div class="side-banner-copy">
+              <span class="side-tag">⚡ ƯU ĐÃI SINH VIÊN</span>
+              <h3>Galaxy AI — Trả góp 0%</h3>
+              <p>Trợ giá thêm 1.000.000đ khi mang thẻ HSSV</p>
+              <span class="side-cta">Khám phá →</span>
+            </div>
+            <div class="side-art" id="artBannerSamsung"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- DẢI CAM KẾT -->
+      <section class="trust-strip">
+        <div class="trust-item">
+          <span class="trust-ico">🛡️</span>
+          <div>
+            <b>Chính hãng VN/A</b><small>Nguyên seal, VAT đầy đủ</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">🚚</span>
+          <div>
+            <b>Freeship toàn quốc</b><small>Áp dụng đơn từ 5.000.000đ</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">♻️</span>
+          <div>
+            <b>Thu cũ đổi mới</b><small>Trợ giá lên đến 3.000.000đ</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">✅</span>
+          <div>
+            <b>Bảo hành 12 tháng</b><small>1 đổi 1 trong 30 ngày đầu</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- THANH LỌC HÃNG + SẮP XẾP -->
+      <section class="filter-bar">
+        <div class="brand-pills" id="thanhLocHang"></div>
+        <div class="filter-right">
+          <span id="demSanPham" class="muted">0 sản phẩm</span>
+          <select
+            id="sapXepSP"
+            aria-label="Sắp xếp sản phẩm"
+            onchange="capNhatSapXep(this.value)"
+          >
+            <option value="default">Sắp xếp: Nổi bật</option>
+            <option value="price-asc">Giá: Thấp → Cao</option>
+            <option value="price-desc">Giá: Cao → Thấp</option>
+            <option value="discount">Giảm giá sâu nhất</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- FLASH SALE -->
+      <section class="flash-box" id="khuVucFlashSale">
+        <div class="flash-header">
+          <div class="flash-title-wrap">
+            <h2>⚡ FLASH SALE GIÁ SỐC</h2>
+            <div class="countdown">
+              <span>Kết thúc sau:</span>
+              <b id="fsGio">02</b>:<b id="fsPhut">44</b>:<b id="fsGiay">59</b>
+            </div>
+          </div>
+          <span class="flash-note">Số lượng suất giá sốc có hạn mỗi ngày!</span>
+        </div>
+        <div class="product-grid flash-grid" id="luoiFlashSale"></div>
+      </section>
+
+      <!-- DANH SÁCH SẢN PHẨM CHÍNH -->
+      <section class="catalog-section" id="khuVucSanPham">
+        <div class="section-head">
+          <h2>📱 Điện thoại nổi bật</h2>
+          <span class="muted">Cam kết giá tốt • Giao nhanh 2h nội thành</span>
+        </div>
+        <div class="product-grid" id="luoiSanPham"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <b class="footer-brand">📱 TechPhone Store</b>
+          <p>
+            Hệ thống bán lẻ điện thoại chính hãng VN/A — Hỗ trợ trả góp 0% và
+            thu cũ đổi mới.
+          </p>
+        </div>
+        <div>
+          <b>Mã giảm giá nổi bật</b>
+          <p>
+            Nhập <b>SALE10</b> (giảm 10%) hoặc <b>TECH500</b> (giảm 500.000đ)
+            khi thanh toán.
+          </p>
+        </div>
+        <div>
+          <b>Liên hệ &amp; Bảo hành</b>
+          <p>
+            Hotline: 1800 6601 • 8:00 – 22:00 hằng ngày (kể cả CN &amp; lễ).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- THỨ TỰ NẠP BẮT BUỘC -->
+    <script src="js/tien-ich.js"></script>
+    <script src="js/du-lieu.js"></script>
+    <script src="js/xac-thuc.js"></script>
+    <script src="js/cua-hang.js"></script>
+    <script src="js/gio-hang.js"></script>
+  </body>
+</html>

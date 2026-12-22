@@ -1,0 +1,653 @@
+/* Thanh khuyến mãi chạy trên cùng */
+.top-promo-bar {
+  background: linear-gradient(90deg, #0f172a, #1e3a8a, #0f172a);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  padding: 7px 12px;
+  text-align: center;
+  font-weight: 500;
+}
+.top-promo-bar b {
+  color: #facc15;
+}
+
+/* Khối Hero: Slider trái + 2 Banner quảng cáo phải */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.slider-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-item {
+  min-width: 100%;
+  padding: 32px 44px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 310px;
+}
+
+.slide-text {
+  max-width: 440px;
+}
+.slide-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.slide-text h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.slide-text p {
+  font-size: 0.95rem;
+  opacity: 0.92;
+  margin-bottom: 18px;
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.btn-light:hover {
+  background: #f1f5f9;
+}
+
+.slide-visual img {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 12px;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+.slider-arrow:hover {
+  background: #fff;
+}
+.slider-arrow.prev {
+  left: 10px;
+}
+.slider-arrow.next {
+  right: 10px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.slider-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.slider-dot.active {
+  width: 24px;
+  background: #fff;
+}
+
+/* 2 Banner quảng cáo bên phải */
+.side-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.side-banner-card {
+  flex: 1;
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.side-banner-card:hover {
+  transform: translateY(-3px);
+}
+.side-banner-card.bg-pink {
+  background: linear-gradient(135deg, #be123c, #f43f5e);
+}
+.side-banner-card.bg-teal {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+.side-banner-card span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+.side-banner-card h3 {
+  font-size: 1.2rem;
+  margin: 4px 0;
+}
+.side-banner-card p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Thanh chọn nhanh thương hiệu */
+.brand-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.brand-pill {
+  padding: 9px 18px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.brand-pill:hover,
+.brand-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Khu vực Flash Sale */
+.flash-sale-section {
+  background: linear-gradient(135deg, #dc2626, #ea580c);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.flash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.flash-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.flash-title h2 {
+  font-size: 1.4rem;
+}
+.countdown-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.countdown-box span {
+  background: #0f172a;
+  color: #facc15;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.flash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.flash-card {
+  background: #fff;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.discount-ribbon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.flash-img {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.flash-img img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.flash-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 8px 0 4px;
+  cursor: pointer;
+}
+.flash-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.price-now {
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.price-old {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  text-decoration: line-through;
+}
+
+.sold-bar {
+  position: relative;
+  background: #fee2e2;
+  height: 20px;
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sold-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #f97316, #dc2626);
+}
+.sold-bar span {
+  position: relative;
+  z-index: 2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Kho Voucher Hot */
+.voucher-section {
+  margin-bottom: 24px;
+}
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--secondary);
+}
+.voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.voucher-ticket {
+  background: var(--card);
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.voucher-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: #eff6ff;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.voucher-left h4 {
+  font-size: 1.1rem;
+  color: var(--danger);
+  margin: 3px 0;
+}
+.voucher-left p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Banner quảng cáo đôi */
+.promo-duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.promo-duo-card {
+  border-radius: 14px;
+  padding: 20px 24px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.promo-duo-card.blue {
+  background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+}
+.promo-duo-card.purple {
+  background: linear-gradient(120deg, #6d28d9, #a855f7);
+}
+.promo-duo-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+.promo-duo-card p {
+  font-size: 0.85rem;
+  opacity: 0.92;
+}
+
+/* Bộ lọc & Danh sách sản phẩm */
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--card);
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  align-items: center;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-group select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: 0.25s;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.product-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+.tag-tragop {
+  background: #eff6ff;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #bfdbfe;
+}
+.tag-giam {
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.product-img {
+  height: 210px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding-top: 16px;
+}
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 0.25s;
+}
+.product-card:hover .product-img img {
+  transform: scale(1.05);
+}
+
+.product-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.brand-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.product-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.product-specs {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  flex: 1;
+}
+.product-rating {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--danger);
+}
+
+/* Cam kết dịch vụ */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+.trust-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trust-icon {
+  font-size: 1.8rem;
+}
+.trust-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.trust-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Footer chuyên nghiệp */
+.site-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  margin-top: 48px;
+  padding: 40px 0 20px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #1e293b;
+}
+.site-footer h4 {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+.site-footer p,
+.site-footer li {
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  list-style: none;
+}
+.footer-bottom {
+  text-align: center;
+  padding-top: 16px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Giỏ hàng & Chi tiết */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.voucher-row {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.voucher-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.cart-summary {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.checkout-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.checkout-box input {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .slide-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+  .slide-visual img {
+    width: 160px;
+    height: 160px;
+  }
+}
+@media (max-width: 600px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

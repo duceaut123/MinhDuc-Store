@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản trị — MinhDuc Store</title>
+    <script>
+      (function () {
+        try {
+          var u = JSON.parse(localStorage.getItem("tp_current_user") || "null");
+          var dsRaw = localStorage.getItem("tp_users");
+          if (dsRaw !== null && u) {
+            var ds = JSON.parse(dsRaw);
+            if (Array.isArray(ds)) {
+              var found = ds.find(function (x) {
+                return x && x.username === u.username;
+              });
+              u = found && !found.locked ? found : null;
+            }
+          }
+          var laChuaDuocDuyet =
+            u &&
+            u.role !== "admin" &&
+            (u.role === "staff_pending" ||
+              u.approvalStatus === "pending" ||
+              u.approvalStatus === "rejected" ||
+              u.approved === false);
+          if (
+            !u ||
+            u.locked ||
+            laChuaDuocDuyet ||
+            (u.role !== "admin" && u.role !== "staff")
+          ) {
+            document.documentElement.style.display = "none";
+            window.location.replace("trang-chu.html");
+          } else {
+            localStorage.setItem("tp_current_user", JSON.stringify(u));
+          }
+        } catch (e) {
+          document.documentElement.style.display = "none";
+          window.location.replace("trang-chu.html");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/quan-tri.css" />
+    <link rel="stylesheet" href="css/kho.css" />
+    <link rel="stylesheet" href="css/he-thong.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="qt-body">
+    <div id="manHinhQuanTri">
+      <header class="qt-topbar">
+        <div class="qt-topbar-inner">
+          <a
+            href="trang-chu.html"
+            class="qt-brand"
+            title="Xem trang chủ cửa hàng"
+          >
+            <span class="qt-brand-mark">TP</span>
+            <span>TechPhone <b>Admin</b></span>
+          </a>
+
+          <nav class="db-nav-pills" aria-label="Điều hướng hệ thống">
+            <a href="trang-chu.html" class="db-nav-pill">🏠 Trang chủ</a>
+            <a href="dashboard.html" class="db-nav-pill">📊 Dashboard</a>
+            <a href="quan-tri.html" class="db-nav-pill active">⚙ Quản trị</a>
+          </nav>
+
+          <div class="qt-topbar-actions">
+            <div class="qt-user-chip">
+              <span id="tenNguoiDungQT">Đang tải...</span>
+              <span id="vaiTroQT" class="qt-role-badge">—</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-danger btn-sm"
+              onclick="dangXuatQuanTri()"
+            >
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="qt-main">
+        <section class="qt-hero">
+          <h1 id="tieuDeQuanTri" class="qt-title">Khu vực Quản trị</h1>
+          <p id="moTaQuanTri" class="qt-subtitle">
+            Đang kiểm tra quyền truy cập...
+          </p>
+        </section>
+
+        <nav
+          id="thanhTabQuanTri"
+          class="qt-tabs"
+          aria-label="Điều hướng quản trị"
+        ></nav>
+
+        <div id="khungNoiDungQuanTri">
+          <div id="tabThongKe" class="tab-panel hidden"></div>
+          <div id="tabDonHang" class="tab-panel hidden"></div>
+          <div id="tabSanPham" class="tab-panel hidden"></div>
+          <div id="tabKho" class="tab-panel hidden"></div>
+          <div id="tabKhachHang" class="tab-panel hidden"></div>
+          <div id="tabDanhGia" class="tab-panel hidden"></div>
+          <div id="tabNhanVien" class="tab-panel hidden"></div>
+          <div id="tabTaiKhoan" class="tab-panel hidden"></div>
+          <div id="tabMaGiamGia" class="tab-panel hidden"></div>
+          <div id="tabChamCong" class="tab-panel hidden"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- THỨ TỰ NẠP CÁC MODULE ĐÃ TÁCH RIÊNG -->
+    <script src="js/tien-ich.js"></script>
+    <script src="js/du-lieu.js"></script>
+    <script src="js/xac-thuc.js"></script>
+    <script src="js/cham-cong.js"></script>
+    <script src="js/thong-ke.js"></script>
+    <script src="js/don-hang.js"></script>
+    <script src="js/san-pham.js"></script>
+    <script src="js/quan-ly-kho.js"></script>
+    <script src="js/thong-ke-ban-hang.js"></script>
+    <script src="js/quan-ly-nhan-vien.js"></script>
+    <script src="js/tai-khoan.js"></script>
+    <script src="js/ma-giam-gia.js"></script>
+    <script src="js/quan-tri.js"></script>
+  </body>
+</html>
